@@ -1,0 +1,314 @@
+/* ============================================
+   LOTERÍA v1.1 - Diseño mejorado
+   Desarrollo de Software II - 750009C
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+    --rojo:      #e63946;
+    --dorado:    #ffd60a;
+    --dorado2:   #ffb703;
+    --verde:     #2dc653;
+    --oscuro:    #0d0d1a;
+    --oscuro2:   #1a1a2e;
+    --oscuro3:   #16213e;
+    --blanco:    #f8f9fa;
+    --gris:      #adb5bd;
+    --sombra:    0 8px 32px rgba(0,0,0,0.5);
+    --radio:     18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0d0d1a 70%);
+    min-height: 100vh;
+    color: var(--blanco);
+    overflow-x: hidden;
+}
+
+/* ── PARTÍCULAS ── */
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.particle {
+    position: absolute;
+    font-size: 1.1rem;
+    opacity: 0.15;
+    animation: flotar linear infinite;
+}
+@keyframes flotar {
+    0%   { transform: translateY(0)   rotate(0deg);   opacity: 0.15; }
+    50%  { opacity: 0.3; }
+    100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+}
+
+/* ── CONFETTI ── */
+.confetti {
+    position: fixed;
+    top: -10px;
+    border-radius: 3px;
+    animation: caer linear forwards;
+    z-index: 999;
+}
+@keyframes caer {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── CONTENEDOR PRINCIPAL ── */
+.contenedor {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* ── HEADER ── */
+.header { text-align: center; }
+.logo { font-size: 3.5rem; line-height: 1; filter: drop-shadow(0 0 12px var(--dorado)); }
+.titulo {
+    font-family: 'Boogaloo', cursive;
+    font-size: 3rem;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--dorado), var(--dorado2), #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 8px rgba(255,214,10,0.4));
+}
+.subtitulo {
+    color: var(--gris);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+}
+
+/* ── PANEL DE PUNTAJE ── */
+.puntaje-panel {
+    width: 100%;
+    background: linear-gradient(135deg, #1e1e3f, #2a2a5a);
+    border: 2px solid rgba(255,214,10,0.3);
+    border-radius: var(--radio);
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: var(--sombra), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.puntaje-label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: var(--dorado2);
+    text-transform: uppercase;
+}
+.puntaje-valor {
+    font-family: 'Boogaloo', cursive;
+    font-size: 2.8rem;
+    color: var(--dorado);
+    text-shadow: 0 0 20px rgba(255,214,10,0.6);
+    line-height: 1;
+}
+.barra-progreso {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 0.3rem;
+}
+.barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rojo), var(--dorado), var(--verde));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* ── MÁQUINA ── */
+.maquina {
+    width: 100%;
+    background: linear-gradient(160deg, #2c1654, #1a0a30);
+    border: 3px solid rgba(255,214,10,0.4);
+    border-radius: 24px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--sombra), 0 0 40px rgba(180,0,255,0.15);
+    transition: box-shadow 0.4s;
+}
+.maquina.gano {
+    border-color: var(--verde);
+    box-shadow: var(--sombra), 0 0 40px rgba(45,198,83,0.4);
+}
+.maquina.perdio {
+    border-color: rgba(255,255,255,0.2);
+}
+.maquina.gameover {
+    border-color: var(--rojo);
+    box-shadow: var(--sombra), 0 0 40px rgba(230,57,70,0.5);
+}
+
+.maquina-techo {
+    background: linear-gradient(90deg, var(--rojo), #c1121f);
+    padding: 0.5rem;
+    text-align: center;
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: var(--dorado);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.ruletas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(180deg, #1a0a30 0%, #0d0520 100%);
+}
+
+.ruleta {
+    width: 110px;
+    height: 110px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid rgba(255,214,10,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ruleta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ruleta.spin {
+    animation: spin-entrada 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes spin-entrada {
+    0%   { transform: rotateY(90deg) scale(0.8); opacity: 0; }
+    60%  { transform: rotateY(-10deg) scale(1.05); }
+    100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.separador {
+    color: rgba(255,214,10,0.4);
+    font-size: 2rem;
+    font-weight: 900;
+    user-select: none;
+}
+
+/* ── BANNER RESULTADO ── */
+.resultado-banner {
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radio);
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    animation: aparecer 0.4s ease;
+}
+.resultado-banner.gano {
+    background: linear-gradient(135deg, #1a4731, #2dc653);
+    border: 2px solid var(--verde);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(45,198,83,0.4);
+}
+.resultado-banner.perdio {
+    background: linear-gradient(135deg, #2a2a3e, #3a3a5a);
+    border: 2px solid rgba(255,255,255,0.15);
+    color: var(--gris);
+}
+.resultado-banner.gameover {
+    background: linear-gradient(135deg, #4a0a0a, var(--rojo));
+    border: 2px solid var(--rojo);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(230,57,70,0.5);
+    animation: pulse-rojo 0.8s ease infinite alternate;
+}
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.9) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulse-rojo {
+    from { box-shadow: 0 0 15px rgba(230,57,70,0.4); }
+    to   { box-shadow: 0 0 35px rgba(230,57,70,0.8); }
+}
+
+/* ── BOTONES ── */
+.botones {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    text-decoration: none;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: inline-block;
+}
+.btn:hover  { transform: translateY(-3px) scale(1.04); filter: brightness(1.15); }
+.btn:active { transform: translateY(0) scale(0.97); }
+
+.btn-jugar {
+    background: linear-gradient(135deg, #c1121f, var(--rojo));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(230,57,70,0.5);
+    flex: 1;
+    text-align: center;
+}
+.btn-guardar {
+    background: linear-gradient(135deg, #1a4731, var(--verde));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(45,198,83,0.4);
+    flex: 1;
+    text-align: center;
+}
+.btn-reiniciar {
+    background: linear-gradient(135deg, #b5830a, var(--dorado2));
+    color: var(--oscuro);
+    box-shadow: 0 6px 20px rgba(255,183,3,0.5);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ── FOOTER ── */
+.footer {
+    text-align: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+.version {
+    color: var(--dorado2);
+    opacity: 0.5;
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.8rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+    .ruleta { width: 85px; height: 85px; }
+    .titulo { font-size: 2.4rem; }
+    .puntaje-valor { font-size: 2.2rem; }
+}

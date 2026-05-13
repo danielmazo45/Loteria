@@ -1,0 +1,47 @@
+version: '3.8'
+
+# docker-compose.yml - Lotería v1.1
+# Desarrollo de Software II - 750009C
+#
+# Uso:
+#   docker-compose up -d
+#   Abrir: http://localhost:8080
+
+services:
+
+  # Servidor Apache + PHP
+  web:
+    build: .
+    container_name: loteria_web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=root
+      - MYSQL_DB=juego
+    networks:
+      - loteria_net
+
+  # Base de datos MySQL
+  db:
+    image: mysql:8.0
+    container_name: loteria_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: juego
+    volumes:
+      - ./juego.sql:/docker-entrypoint-initdb.d/juego.sql
+      - db_data:/var/lib/mysql
+    networks:
+      - loteria_net
+
+networks:
+  loteria_net:
+    driver: bridge
+
+volumes:
+  db_data:
